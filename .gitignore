@@ -1,0 +1,11 @@
+node_modules/
+out/
+release/
+build/runtime/
+playwright-report/
+test-results/
+.env
+.env.*
+!.env.example
+.DS_Store
+pnpm-debug.log*

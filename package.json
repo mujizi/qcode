@@ -1,0 +1,68 @@
+{
+  "name": "qcode",
+  "productName": "qcode",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "start": "electron-vite preview",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "dist:mac": "pnpm build && node scripts/stage-codex-runtime.mjs && electron-builder --mac dir",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "pnpm build && playwright test",
+    "test:e2e:update": "pnpm build && playwright test --update-snapshots"
+  },
+  "dependencies": {
+    "lucide-react": "0.468.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-markdown": "10.1.0",
+    "zod": "4.3.5"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1",
+    "@types/node": "24.10.1",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.4",
+    "electron": "40.4.0",
+    "electron-builder": "^26.15.3",
+    "electron-vite": "5.0.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.6",
+    "vitest": "4.0.18"
+  },
+  "build": {
+    "appId": "com.qcode.desktop",
+    "productName": "qcode",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build/runtime/codex",
+        "to": "bin/codex"
+      }
+    ],
+    "mac": {
+      "target": "dir",
+      "icon": "src/renderer/public/qcode-dock-icon.png",
+      "category": "public.app-category.developer-tools",
+      "identity": null,
+      "hardenedRuntime": false
+    }
+  },
+  "pnpm": {
+    "ignoredBuiltDependencies": [
+      "electron-winstaller"
+    ]
+  }
+}

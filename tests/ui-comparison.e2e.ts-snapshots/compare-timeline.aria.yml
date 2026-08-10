@@ -1,0 +1,91 @@
+- main:
+  - strong: 完善桌面端 UI 质量闭环
+  - text: codex_app_server
+  - button "新任务":
+    - img
+    - text: ""
+  - button "切换详情面板":
+    - img
+  - button "任务更多操作":
+    - img
+  - text: 请把设置、Skills 和 MCP 做成一致的高密度管理界面，并保留所有键盘行为。
+  - img
+  - text: UI_BENCHMARK.md
+  - button "复制消息":
+    - img
+  - article:
+    - paragraph: 我先冻结交互契约，再把视觉变化限制在语义 Token 和可复用原语内。当前正在核对焦点恢复与窄窗布局。
+    - button "复制消息":
+      - img
+  - button "推理过程 检查组件边界 · 保持 app-server 状态模型 · 定义截图矩阵":
+    - img
+    - strong: 推理过程
+    - text: ""
+    - img
+  - button /pnpm typecheck && pnpm test 完成 · \d+[hmsp]+/:
+    - img
+    - strong: pnpm typecheck && pnpm test
+    - text: ""
+    - img
+    - img
+  - button "修改文件 2 项变更 · 已应用":
+    - img
+    - strong: 修改文件
+    - text: ""
+    - img
+    - img
+  - button "figma / get_design_context 正在读取组件变量和深色模式 Token":
+    - img
+    - strong: figma / get_design_context
+    - text: ""
+    - img
+  - button "无障碍审核 subagent 1 个 Agent · 完成":
+    - img
+    - strong: 无障碍审核 subagent
+    - text: ""
+    - img
+    - img
+  - article:
+    - paragraph: 审核已完成，生成可继续编辑的交付稿：
+    - paragraph:
+      - button "UI质量审核终稿.md"
+    - paragraph:
+      - button "UI复核记录.md"
+    - button "复制消息":
+      - img
+  - button /pnpm exec playwright test tests\/ui-comparison\.e2e\.ts 失败 · \d+[hmsp]+/:
+    - img
+    - strong: pnpm exec playwright test tests/ui-comparison.e2e.ts
+    - text: ""
+    - img
+    - img
+  - img
+  - strong: 命令执行审批
+  - paragraph: /更新 \d+ 张固定视觉基线；仅写入当前候选分支的截图快照。/
+  - button "拒绝":
+    - img
+    - text: ""
+  - button "允许":
+    - img
+    - text: ""
+  - emphasis: Agent 正在工作
+  - textbox "描述任务，输入 / 选择 Skill，或添加文件…"
+  - button "添加附件" [disabled]:
+    - img
+  - img
+  - combobox "访问权限" [disabled]:
+    - option "只读访问"
+    - option "工作区访问" [selected]
+    - option "完全访问"
+  - combobox "选择 Skill" [disabled]:
+    - option "＋ Skill" [selected]
+    - option "$codex-desktop-ui"
+    - option "$frontend-design"
+  - combobox "选择模式" [disabled]:
+    - option "Default" [selected]
+    - option "Plan"
+  - button "选择模型" [disabled]:
+    - text: GPT-5.6 Luna 中
+    - img
+  - button "停止":
+    - img

@@ -1,0 +1,34 @@
+- main:
+  - strong: Skills
+  - text: codex_app_server
+  - button "新任务":
+    - img
+    - text: ""
+  - button "切换详情面板":
+    - img
+  - button "任务更多操作" [disabled]:
+    - img
+  - text: EXTENSIONS
+  - heading "Skills" [level=1]
+  - paragraph: 为 Agent 注入可复用的工作流和领域知识。
+  - button "刷新":
+    - img
+    - text: ""
+  - img
+  - textbox:
+    - /placeholder: 搜索 Skills
+  - button "codex-desktop-ui Codex Desktop 设计系统与视觉质量工作流 project · /workspace/codex_app_server/.agents/skills/codex-desktop-ui/references/very-long-project-specific-desktop-interface-design-system-and-verification-contract/SKILL.md":
+    - img
+    - strong: codex-desktop-ui
+    - text: Codex Desktop 设计系统与视觉质量工作流 project · /workspace/codex_app_server/.agents/skills/codex-desktop-ui/references/very-long-project-specific-desktop-interface-design-system-and-verification-contract/SKILL.md
+  - switch "停用 codex-desktop-ui" [checked]
+  - button "frontend-design 为生产级前端建立明确视觉立场和可复用实现语言。 user · /workspace/skills/frontend-design/SKILL.md":
+    - img
+    - strong: frontend-design
+    - text: ""
+  - switch "停用 frontend-design" [checked]
+  - button "release-notes 从合并记录生成结构化发布说明。 user · /workspace/skills/release-notes/SKILL.md":
+    - img
+    - strong: release-notes
+    - text: ""
+  - switch "启用 release-notes"

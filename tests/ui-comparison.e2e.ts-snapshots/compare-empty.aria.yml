@@ -1,0 +1,44 @@
+- main:
+  - strong: 新任务
+  - text: codex_app_server
+  - button "新任务":
+    - img
+    - text: ""
+  - button "切换详情面板":
+    - img
+  - button "任务更多操作" [disabled]:
+    - img
+  - img
+  - heading "Let's build" [level=1]
+  - button "codex_app_server":
+    - text: ""
+    - img
+  - button "创建一个经典贪吃蛇游戏":
+    - img
+    - text: ""
+  - button "查找并修复代码中的 4 个问题":
+    - img
+    - text: ""
+  - button "总结这个项目的结构和入口":
+    - img
+    - text: ""
+  - textbox "描述任务，输入 / 选择 Skill，或添加文件…"
+  - button "添加附件":
+    - img
+  - img
+  - combobox "访问权限":
+    - option "只读访问"
+    - option "工作区访问" [selected]
+    - option "完全访问"
+  - combobox "选择 Skill":
+    - option "＋ Skill" [selected]
+    - option "$codex-desktop-ui"
+    - option "$frontend-design"
+  - combobox "选择模式":
+    - option "Default" [selected]
+    - option "Plan"
+  - button "选择模型":
+    - text: GPT-5.6 Luna 中
+    - img
+  - button "发送" [disabled]:
+    - img
