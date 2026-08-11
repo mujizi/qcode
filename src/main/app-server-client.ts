@@ -88,6 +88,7 @@ function locateWithShell(command: string): string | null {
 
 export class AppServerClient extends EventEmitter {
   private child: ChildProcessWithoutNullStreams | null = null;
+  private startPromise: Promise<void> | null = null;
   private pending = new Map<RequestId, PendingRequest>();
   private nextId = 1;
   private sequence = 0;
@@ -98,9 +99,9 @@ export class AppServerClient extends EventEmitter {
   private provider: ModelProviderId;
   private providerConfig: ProviderConfig;
 
-  constructor() {
+  constructor(options: { codexBinary?: string } = {}) {
     super();
-    const codexBinary = resolveCodexBinary();
+    const codexBinary = options.codexBinary || resolveCodexBinary();
     this.provider = providerId(process.env.CODEX_MODEL_PROVIDER);
     const definition = providerDefinition(this.provider);
     this.providerConfig = {
@@ -156,8 +157,21 @@ export class AppServerClient extends EventEmitter {
   }
 
   async start(): Promise<void> {
+    if (this.startPromise) return this.startPromise;
     if (this.child) return;
 
+    this.runtimeInfo = { ...this.runtimeInfo, status: "starting", error: null };
+    this.emit("runtime", this.getRuntimeInfo());
+    const startPromise = this.startInternal();
+    this.startPromise = startPromise;
+    try {
+      await startPromise;
+    } finally {
+      if (this.startPromise === startPromise) this.startPromise = null;
+    }
+  }
+
+  private async startInternal(): Promise<void> {
     const { codexBinary, modelProvider, model, baseUrl } = this.runtimeInfo;
     const definition = providerDefinition(this.provider);
     const providerAuthArgs = this.provider === "azure-openai"
@@ -194,6 +208,7 @@ export class AppServerClient extends EventEmitter {
 
     child.once("error", (error) => {
       if (this.child !== child) return;
+      this.child = null;
       this.runtimeInfo = { ...this.runtimeInfo, status: "error", error: error.message };
       this.emit("runtime", this.getRuntimeInfo());
       this.rejectAll(error);
@@ -214,7 +229,7 @@ export class AppServerClient extends EventEmitter {
     });
 
     try {
-      await this.request("initialize", {
+      await this.sendRequest("initialize", {
         clientInfo: { name: "qcode", title: "qcode", version: "0.1.0" },
         capabilities: { experimentalApi: true }
       });
@@ -232,6 +247,12 @@ export class AppServerClient extends EventEmitter {
   }
 
   async request<T = unknown>(method: string, params: JsonObject = {}, timeoutMs = 120_000): Promise<T> {
+    if (this.startPromise) await this.startPromise;
+    else if (!this.child) await this.start();
+    return this.sendRequest<T>(method, params, timeoutMs);
+  }
+
+  private async sendRequest<T = unknown>(method: string, params: JsonObject = {}, timeoutMs = 120_000): Promise<T> {
     if (!this.child) throw new Error("codex app-server is not running");
     const id = this.nextId++;
     const message: RpcMessage = { id, method, params };
